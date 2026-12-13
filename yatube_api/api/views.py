@@ -1,4 +1,5 @@
-from rest_framework import viewsets, mixins
+from rest_framework import viewsets, mixins, filters
+from rest_framework.pagination import LimitOffsetPagination
 from rest_framework.permissions import (
     IsAuthenticated,
     IsAuthenticatedOrReadOnly
@@ -13,6 +14,15 @@ from .serializers import (
     FollowSerializer
 )
 from .permissions import IsAuthorOrReadOnly
+
+
+class PostPagination(LimitOffsetPagination):
+    def paginate_queryset(self, queryset, request, view=None):
+        params = request.query_params
+        has_pagination = 'limit' in params or 'offset' in params
+        if not has_pagination:
+            return None
+        return super().paginate_queryset(queryset, request, view)
 
 
 class CommentViewSet(viewsets.ModelViewSet):
@@ -40,6 +50,7 @@ class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
     permission_classes = [IsAuthorOrReadOnly]
+    pagination_class = PostPagination
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
@@ -52,6 +63,8 @@ class FollowViewSet(
 ):
     serializer_class = FollowSerializer
     permission_classes = [IsAuthenticated]
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['following__username']
 
     def get_queryset(self):
         return Follow.objects.filter(user=self.request.user)
