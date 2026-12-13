@@ -31,7 +31,7 @@ class CommentSerializer(serializers.ModelSerializer):
 
 
 class FollowSerializer(serializers.ModelSerializer):
-          
+
     class Meta:
         fields = '__all__'
         model = Follow
