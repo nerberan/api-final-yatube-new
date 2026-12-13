@@ -15,4 +15,6 @@ v1_router.register('follow', FollowViewSet, basename='follow')
 
 urlpatterns = [
     path('', include(v1_router.urls)),
+    path('auth/', include('djoser.urls')),
+    path('jwt/', include('djoser.urls.jwt')),
 ]
