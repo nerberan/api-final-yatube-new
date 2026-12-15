@@ -14,7 +14,7 @@ v1_router.register('groups', GroupViewSet, basename='groups')
 v1_router.register('follow', FollowViewSet, basename='follow')
 
 urlpatterns = [
-    path('', include(v1_router.urls)),
+    path('v1/', include(v1_router.urls)),
     path('auth/', include('djoser.urls')),
     path('', include('djoser.urls.jwt')),
 ]
