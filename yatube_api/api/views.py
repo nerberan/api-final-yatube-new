@@ -6,7 +6,7 @@ from rest_framework.permissions import (
 )
 from django.shortcuts import get_object_or_404
 
-from posts.models import Group, Post, Follow
+from posts.models import Group, Post
 from .serializers import (
     GroupSerializer,
     PostSerializer,
@@ -67,7 +67,7 @@ class FollowViewSet(
     search_fields = ['following__username']
 
     def get_queryset(self):
-        return Follow.objects.filter(user=self.request.user)
+        return self.request.user.following.all()
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
